@@ -46,7 +46,6 @@ export function createInitialState(themeName = "tide") {
     receiptScanButtonHidden: false,
     recurringExpenses: [],
     speechEntryEnabled: false,
-    speechModelTier: "tiny",
     themeName,
   };
 }

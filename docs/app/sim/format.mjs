@@ -303,10 +303,6 @@ export function formatBytes(bytes) {
   return `${safe} B`;
 }
 
-export function formatMebibytes(bytes) {
-  return `${formatNumber(bytes / (1024 * 1024), { maximumFractionDigits: 2, minimumFractionDigits: 2 })} MiB`;
-}
-
 export function pluralItems(count) {
   return count === 1 ? "1 item" : `${formatNumber(count)} items`;
 }

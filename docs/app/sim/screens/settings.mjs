@@ -13,7 +13,6 @@ import {
   formatClockTime,
   formatCurrency,
   formatCurrencyInput,
-  formatMebibytes,
   formatNumber,
   isBudgetAmount,
   parseCurrencyEditInput,
@@ -23,7 +22,6 @@ import { themeNames, themes } from "../themes.mjs";
 import {
   append,
   button,
-  buttonGroup,
   currencyInput,
   h,
   icon,
@@ -35,8 +33,7 @@ import { openConfirmDialog } from "../sheets/dialogs.mjs";
 
 /** Download sizes the app discloses for its optional on-device models. */
 export const RECEIPT_OCR_MODEL_BYTES = 31040715;
-export const SPEECH_TINY_MODEL_BYTES = 51134611;
-export const SPEECH_SMALL_MODEL_BYTES = 89295019;
+export const SPEECH_MODEL_BYTES = 44595557;
 
 const PRIVACY_POLICY_URL = "https://corbincald.github.io/daili/";
 const MODEL_NOTICES_URL =
@@ -545,6 +542,7 @@ export function renderSettingsScreen(ctx) {
   );
 
   const receiptHint = `Scan a receipt and let Daili extract the merchant, total, and line items for you. Downloads the on-device OCR models (${formatBytes(RECEIPT_OCR_MODEL_BYTES)}) when enabled — everything stays on your device.`;
+  const voiceHint = `Tap the mic, say an amount and label, and review a prefilled expense. Downloads the on-device speech model (${formatBytes(SPEECH_MODEL_BYTES)}) when enabled.`;
   const aiGroup = settingsGroup(
     {
       description:
@@ -575,24 +573,8 @@ export function renderSettingsScreen(ctx) {
       badge: "Experimental",
       headline: "Add expenses by voice",
       onChange: () => ctx.showUnavailable("voice"),
-      supporting:
-        "Tap the mic, say an amount and label, and review a prefilled expense. Downloads the on-device speech model when enabled.",
+      supporting: voiceHint,
       value: state.speechEntryEnabled,
-    }),
-    settingsRow({
-      children: [
-        buttonGroup({
-          ariaLabel: "Voice accuracy",
-          onChange: (value) => actions.setSetting("speechModelTier", value),
-          options: [
-            { label: "Standard", value: "tiny" },
-            { label: "More accurate", value: "small" },
-          ],
-          value: state.speechModelTier,
-        }).el,
-      ],
-      headline: "Voice accuracy",
-      supporting: `Standard downloads ${formatMebibytes(SPEECH_TINY_MODEL_BYTES)}. More accurate downloads ${formatMebibytes(SPEECH_SMALL_MODEL_BYTES)} and may use more memory and battery.`,
     }),
   );
 
